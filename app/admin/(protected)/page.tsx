@@ -2812,7 +2812,9 @@ export default function AdminDashboard() {
       linkedin: string;
       instagram: string;
       description: string;
+      hidden?: boolean;
     };
+    const teamHidden = Boolean(((content.aboutPage as Record<string, unknown>)?.team as Record<string, unknown>)?.hidden);
     const members = ((content.aboutPage as Record<string, unknown>)?.team as Record<string, unknown>)?.members as Member[] ?? [];
 
     const updateMembers = (next: Member[]) => {
@@ -2823,6 +2825,19 @@ export default function AdminDashboard() {
           team: {
             ...((p.aboutPage as Record<string, unknown>)?.team as Record<string, unknown>),
             members: next,
+          },
+        },
+      }));
+    };
+
+    const setTeamHidden = (hidden: boolean) => {
+      setContent((p) => ({
+        ...p,
+        aboutPage: {
+          ...(p.aboutPage as Record<string, unknown>),
+          team: {
+            ...((p.aboutPage as Record<string, unknown>)?.team as Record<string, unknown>),
+            hidden,
           },
         },
       }));
@@ -2848,6 +2863,15 @@ export default function AdminDashboard() {
           Add team members with a photo, name, title, social links, and description. Three members appear per row on the about page.
         </p>
         <div className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-sm">
+          <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-medium text-gray-700">
+            <input
+              type="checkbox"
+              checked={teamHidden}
+              onChange={(e) => setTeamHidden(e.target.checked)}
+              className="h-4 w-4 accent-[var(--primary-orange)]"
+            />
+            Hide entire Our Team section on the website
+          </label>
           {renderField("aboutPage", "team.heading", "Section Heading", false, ["team", "heading"])}
           {renderField("aboutPage", "team.subtitle", "Section Subtitle", false, ["team", "subtitle"])}
           <hr className="border-gray-100" />
@@ -2879,6 +2903,22 @@ export default function AdminDashboard() {
                 <span className="rounded-full bg-gray-100 px-2.5 py-0.5 text-[11px] font-semibold text-gray-600">
                   Position {i + 1} of {members.length}
                 </span>
+                {member.hidden ? (
+                  <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700">
+                    Hidden on website
+                  </span>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = [...members];
+                    next[i] = { ...next[i], hidden: !next[i].hidden };
+                    updateMembers(next);
+                  }}
+                  className="inline-flex h-8 items-center rounded-lg border border-gray-200 px-2.5 text-xs font-medium text-gray-600 transition-colors hover:border-[var(--primary-orange)] hover:text-[var(--primary-orange)]"
+                >
+                  {member.hidden ? "Show member" : "Hide member"}
+                </button>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
