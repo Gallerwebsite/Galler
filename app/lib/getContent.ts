@@ -94,6 +94,7 @@ export interface SiteContent {
     team?: {
       heading: string;
       subtitle?: string;
+      hidden?: boolean;
       members: {
         id: string;
         name: string;
@@ -102,6 +103,7 @@ export interface SiteContent {
         linkedin: string;
         instagram: string;
         description: string;
+        hidden?: boolean;
       }[];
     };
     achievements?: {

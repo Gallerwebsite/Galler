@@ -13,12 +13,14 @@ export interface TeamMember {
   linkedin: string;
   instagram: string;
   description: string;
+  hidden?: boolean;
 }
 
 interface AboutTeamSectionProps {
   heading?: string;
   subtitle?: string;
   members?: TeamMember[];
+  hidden?: boolean;
 }
 
 const entryEase = [0.25, 0.1, 0.25, 1] as const;
@@ -69,9 +71,11 @@ export default function AboutTeamSection({
   heading = "OUR TEAM",
   subtitle,
   members = [],
+  hidden = false,
 }: AboutTeamSectionProps) {
+  if (hidden) return null;
   const visibleMembers = members.filter(
-    (member) => member.name || member.photo || member.title || member.description
+    (member) => !member.hidden && (member.name || member.photo || member.title || member.description)
   );
   if (visibleMembers.length === 0) return null;
 

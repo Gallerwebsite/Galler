@@ -64,6 +64,7 @@ export default async function AboutPage() {
           heading={aboutPage?.team?.heading}
           subtitle={aboutPage?.team?.subtitle}
           members={aboutPage?.team?.members}
+          hidden={aboutPage?.team?.hidden}
         />
         <AboutAchievementsContact
           heading={aboutPage?.achievements?.heading}
